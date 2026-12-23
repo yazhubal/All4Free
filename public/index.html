@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All4Free — Kostenloses Gym- &amp; Fitness-Equipment auf Kleinanzeigen</title>
+  <meta name="description" content="Finde kostenloses Gym- und Fitness-Equipment zum Abholen auf Kleinanzeigen: Hanteln, Langhanteln, Hantelbänke, Ergometer und Geräte — sortierbar nach Bundesland, PLZ, Stadt und Kategorie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#listings-section">Direkt zu den Angeboten springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a href="/" class="brand" aria-label="All4Free Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11"></path>
+              <path d="M6.5 17.5h11"></path>
+              <path d="M4 9v6"></path>
+              <path d="M20 9v6"></path>
+              <path d="M7 5v14"></path>
+              <path d="M17 5v14"></path>
+              <path d="M7 12h10"></path>
+            </svg>
+          </span>
+          <span class="brand-name">All4Free</span>
+        </a>
+
+        <div class="header-meta">
+          <span class="guarantee-tag">Nur „Zu verschenken“ · 0 €</span>
+          <button type="button" id="refresh-btn" class="btn btn-secondary" aria-label="Angebote live aktualisieren">
+            <svg class="icon-refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span>Aktualisieren</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Kostenloses Gym- &amp; Fitness-Equipment zum Abholen</h1>
+        <p class="hero-lead">
+          Live gefiltert aus Kleinanzeigen „Zu verschenken“ — ohne Gesuche, ohne Verkaufspreise.
+          Sortiere nach Bundesland, Postleitzahl, Stadt oder Geräte-Kategorie.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-panel" aria-label="Filter und Sortierung">
+      <div class="category-bar" role="tablist" aria-label="Geräte-Kategorien" id="category-tabs">
+        <button type="button" role="tab" class="cat-tab" data-category="all" aria-selected="true" id="tab-all">
+          <span>Alle Fitnessgeräte</span>
+          <span class="cat-count" data-count-for="all">–</span>
+        </button>
+        <button type="button" role="tab" class="cat-tab" data-category="dumbbells" aria-selected="false" id="tab-dumbbells">
+          <span>Hanteln &amp; Gewichte</span>
+          <span class="cat-count" data-count-for="dumbbells">–</span>
+        </button>
+        <button type="button" role="tab" class="cat-tab" data-category="barbells" aria-selected="false" id="tab-barbells">
+          <span>Langhanteln &amp; Bänke</span>
+          <span class="cat-count" data-count-for="barbells">–</span>
+        </button>
+        <button type="button" role="tab" class="cat-tab" data-category="machines" aria-selected="false" id="tab-machines">
+          <span>Geräte &amp; Cardio</span>
+          <span class="cat-count" data-count-for="machines">–</span>
+        </button>
+        <button type="button" role="tab" class="cat-tab" data-category="accessories" aria-selected="false" id="tab-accessories">
+          <span>Matten, Yoga &amp; Zubehör</span>
+          <span class="cat-count" data-count-for="accessories">–</span>
+        </button>
+      </div>
+
+      <form id="filter-form" class="filter-grid" autocomplete="off">
+        <div class="field field-search">
+          <label for="search-input">Suchbegriff (optional)</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="z. B. Kettlebell, Ergometer, Hantelbank…"
+              enterkeyhint="search"
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="region-select">Bundesland / Region</label>
+          <select id="region-select" name="region">
+            <option value="all">Alle Bundesländer</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="location-input">PLZ oder Stadt</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <input
+              type="search"
+              id="location-input"
+              name="location"
+              placeholder="z. B. 10115, 80..., München"
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sort-select">Sortieren nach</label>
+          <select id="sort-select" name="sort">
+            <option value="newest">Neueste zuerst</option>
+            <option value="plz_asc">PLZ aufsteigend (01 → 99)</option>
+            <option value="plz_desc">PLZ absteigend (99 → 01)</option>
+            <option value="town_asc">Stadt (A – Z)</option>
+            <option value="region_asc">Bundesland (A – Z)</option>
+            <option value="category_asc">Kategorie (A – Z)</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="summary-strip">
+        <div class="summary-left">
+          <span id="visible-count" class="result-counter">Lade Angebote…</span>
+          <span id="last-updated" class="updated-meta"></span>
+        </div>
+        <div class="summary-right">
+          <button type="button" id="reset-filters-btn" class="btn-link" hidden>Filter zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="results-status" role="status" class="visually-hidden"></p>
+
+    <div id="error-banner" class="alert-banner" role="alert" hidden></div>
+
+    <section id="listings-section" aria-label="Kostenlose Fitness-Angebote">
+      <div id="listings-grid" class="listings-grid"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </div>
+        <h2>Keine passenden kostenlosen Angebote gefunden</h2>
+        <p>Versuche eine andere Postleitzahl, ein anderes Bundesland oder wähle „Alle Fitnessgeräte“.</p>
+        <button type="button" id="empty-reset-btn" class="btn btn-primary">Alle Filter zurücksetzen</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>All4Free zeigt ausschließlich „Zu verschenken“-Angebote (0 €) von Kleinanzeigen. Gesuche und bezahlte Inserate werden automatisch ausgeblendet.</p>
+    </div>
+  </footer>
+
+  <!-- Native modal dialog with declarative light-dismiss + Safari fallback in app.js -->
+  <dialog id="listing-dialog" class="listing-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div class="dialog-badges">
+          <span class="badge badge-free">Zu verschenken · 0 €</span>
+          <span id="dialog-category" class="badge badge-category"></span>
+        </div>
+        <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Dialog schließen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <img id="dialog-image" class="dialog-image" src="" alt="" hidden>
+        <h2 id="dialog-title" class="dialog-title"></h2>
+
+        <dl class="dialog-meta">
+          <div>
+            <dt>PLZ</dt>
+            <dd id="dialog-plz" class="mono"></dd>
+          </div>
+          <div>
+            <dt>Stadt / Ort</dt>
+            <dd id="dialog-town"></dd>
+          </div>
+          <div>
+            <dt>Bundesland</dt>
+            <dd id="dialog-region"></dd>
+          </div>
+          <div>
+            <dt>Eingestellt</dt>
+            <dd id="dialog-date"></dd>
+          </div>
+        </dl>
+
+        <p id="dialog-description" class="dialog-description"></p>
+      </div>
+
+      <footer class="dialog-footer">
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary">Schließen</button>
+        </form>
+        <a id="dialog-external-link" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Auf Kleinanzeigen ansehen</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </footer>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
