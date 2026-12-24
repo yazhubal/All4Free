@@ -1,0 +1,11 @@
+services:
+  all4free:
+    build: .
+    container_name: all4free
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+    ports:
+      # Bound to localhost so your reverse proxy (Caddy/Nginx) handles HTTPS on your subdomain
+      - "127.0.0.1:8080:8080"

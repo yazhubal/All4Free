@@ -57,3 +57,56 @@ http://localhost:8080
   - Query params: `category` (`all`, `dumbbells`, `barbells`, `machines`, `accessories`), `q` (custom search term), `region` (Bundesland), `location` (PLZ prefix or town), `sort` (`newest`, `plz_asc`, `plz_desc`, `town_asc`, `region_asc`, `category_asc`), `refresh` (`1` to bypass cache).
 - `GET /api/meta` — Returns available categories and all 16 German Bundesländer.
 - `GET /api/health` — Health check endpoint.
+
+## Self-Hosting on Your Own Server (with Subdomain)
+
+### 1. Clone & Start with Docker Compose (Recommended)
+
+```bash
+git clone https://github.com/yazhubal/All4Free.git
+cd All4Free
+docker compose up -d --build
+```
+
+The container listens on `127.0.0.1:8080` and automatically restarts on reboot.
+
+*(Alternatively, run directly with Node.js `>= 20`: `npm install --omit=dev && HOST=127.0.0.1 PORT=8080 node server.js` under `pm2` or `systemd`.)*
+
+### 2. Point Your Subdomain DNS
+
+Create an `A` (and/or `AAAA`) DNS record for your subdomain (e.g. `all4free.yourdomain.com`) pointing to your server's IP address.
+
+### 3. Reverse Proxy + HTTPS
+
+**Option A — Caddy (automatic Let's Encrypt HTTPS):**
+
+```caddy
+all4free.yourdomain.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+**Option B — Nginx + Certbot:**
+
+```nginx
+server {
+    listen 80;
+    server_name all4free.yourdomain.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+Then enable HTTPS with:
+
+```bash
+sudo certbot --nginx -d all4free.yourdomain.com
+```
+
