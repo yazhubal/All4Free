@@ -7,5 +7,5 @@ services:
       - HOST=0.0.0.0
       - PORT=8080
     ports:
-      # Bound to localhost so your reverse proxy (Caddy/Nginx) handles HTTPS on your subdomain
-      - "127.0.0.1:8080:8080"
+      # Bound to localhost (default 8102; override with HOST_PORT=810X) for reverse proxy / Cloudflare Tunnel
+      - "127.0.0.1:${HOST_PORT:-8102}:8080"
